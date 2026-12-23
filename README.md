@@ -7,11 +7,10 @@
 **Corporate bankruptcy · Interactive dashboard**
 
 <p align="center">
-  <a href="https://dashboardvisualitation.vercel.app"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash-en.svg" width="100%" alt="Corporate bankruptcy dashboard"/></a>
+  <img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash-en.svg" width="100%" alt="Corporate bankruptcy dashboard"/>
 </p>
 
 <p align="center">
-  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Open%20dashboard-0601AB?style=for-the-badge" alt="Open dashboard"/></a>
   <img src="https://img.shields.io/badge/Plotly%20Dash-2044FA?style=for-the-badge" alt="Plotly Dash"/>
   <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/UCI%20data-776EFE?style=for-the-badge" alt="UCI data"/></a>
 </p>
@@ -96,11 +95,10 @@ Department of Mathematics, Physics and Data Science, Universidad del Norte. Cour
 <br>
 
 <p align="center">
-  <a href="https://dashboardvisualitation.vercel.app"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash.svg" width="100%" alt="Dashboard de bancarrota empresarial"/></a>
+  <img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash.svg" width="100%" alt="Dashboard de bancarrota empresarial"/>
 </p>
 
 <p align="center">
-  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Abrir%20dashboard-0601AB?style=for-the-badge" alt="Abrir dashboard"/></a>
   <img src="https://img.shields.io/badge/Plotly%20Dash-2044FA?style=for-the-badge" alt="Plotly Dash"/>
   <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/Datos%20UCI-776EFE?style=for-the-badge" alt="Datos UCI"/></a>
 </p>

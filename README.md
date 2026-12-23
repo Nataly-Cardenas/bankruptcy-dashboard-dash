@@ -1,107 +1,179 @@
-# Predicción de bancarrota empresarial · Dashboard interactivo
+# Bancarrota empresarial · Dashboard interactivo
 
-Dashboard en **Plotly Dash** para explorar el riesgo de bancarrota de empresas a partir de sus estados financieros. Integra el análisis exploratorio de datos (EDA) del proyecto y, en etapas posteriores, el modelo predictivo.
+<details>
+<summary><b>🇬🇧 Read in English</b></summary>
+<br>
 
-Proyecto de la asignatura **Visualización de Datos**, Departamento de Matemáticas, Física y Ciencia de Datos, Universidad del Norte (Barranquilla, Colombia).
+**Corporate bankruptcy · Interactive dashboard**
 
-**Autoras:** Laura Rivera · Natalý Cárdenas
+<p align="center">
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash-en.svg" width="100%" alt="Corporate bankruptcy dashboard"/></a>
+</p>
 
-## Contexto
+<p align="center">
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Open%20dashboard-0601AB?style=for-the-badge" alt="Open dashboard"/></a>
+  <img src="https://img.shields.io/badge/Plotly%20Dash-2044FA?style=for-the-badge" alt="Plotly Dash"/>
+  <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/UCI%20data-776EFE?style=for-the-badge" alt="UCI data"/></a>
+</p>
 
-Anticipar el riesgo de quiebra de una empresa permite a inversionistas, entidades financieras y gerencia actuar antes de que sea inminente. Este proyecto usa el dataset del **Taiwan Economic Journal**: 6.819 empresas que cotizaron en la Bolsa de Taiwán entre 1999 y 2009, descritas por 95 ratios financieros (rentabilidad, liquidez, endeudamiento, eficiencia operativa, entre otros) y una variable binaria (`Bankrupt?`) que indica si terminaron en bancarrota.
+Interactive dashboard to explore **what sets bankrupt companies apart**, based on their financial statements: 6,819 companies from the Taiwan Stock Exchange (1999–2009) and 95 ratios. Each section answers one question, and each chart comes with its own interpretation, computed from the data you select.
 
-Flujo de trabajo: **EDA → preprocesamiento → modelos de clasificación binaria → dashboard**.
+*The dashboard is in Spanish.*
 
-## Secciones del dashboard
+<p align="center">
+  <img src="docs/portada.png" width="100%" alt="Dashboard cover"/>
+</p>
+<p align="center">
+  <img src="docs/bivariado.png" width="49%" alt="Bivariate section"/>
+  <img src="docs/insights.png" width="49%" alt="Insights section"/>
+</p>
 
-El menú vertical responde una pregunta en cada sección:
+## Tour
 
-| Sección | Pregunta | Contenido |
-|---|---|---|
-| **Overview** | ¿Qué empresas estoy viendo? | Contexto del proyecto, KPIs, dona de clases, muestra de datos, histograma de correlaciones con la quiebra |
-| **Univariado** | ¿Cómo se distribuye esta variable? | Histograma + boxplot (cuantitativas), dona + barras (cualitativas), panorama de outliers y asimetría |
-| **Bivariado** | ¿Qué cambia entre bancarrota y no bancarrota? | Boxplot e histograma por estado, tasa de bancarrota por categoría, ranking de variables que mejor separan a los grupos |
-| **Multivariado** | ¿Cómo se relacionan las variables? | Heatmap de correlación, scatter con ejes a elegir, radar de perfiles, pares más correlacionados, PCA en 2D, matriz de dispersión |
-| **Insights** | ¿Qué descubrimos? | Top 10 de correlaciones, tasa de quiebra por cuartiles, efecto frente a outliers |
-| **Data Explorer** | ¿Quiero investigar por mi cuenta? | Tabla con filtros, orden, selección de columnas y descarga en CSV |
+| Section | What it answers |
+|---|---|
+| **Marco teórico, Objetivos, Metodología** | What the project is about and how it was done |
+| **Overview** | Which companies am I looking at? |
+| **Univariado** | How is this variable distributed? |
+| **Bivariado** | What changes between bankrupt and healthy companies? |
+| **Multivariado** | How do variables relate? Correlations, radar profiles and PCA |
+| **Insights** | What did we find? |
+| **Data Explorer** | Table with filters, sorting and CSV download |
+| **Creadoras** | Who made it |
 
-Otras características:
+It has dark and light modes and remembers your choice.
 
-- **Modo noche / modo claro**, con interruptor en la barra lateral (se recuerda entre visitas).
-- **Variables cuantitativas y cualitativas separadas**: los flags 0/1 (`Liability-Assets Flag`, `Net Income Flag`) se analizan con gráficas distintas a las de los ratios.
-- **Interpretación automática** debajo de cada gráfica, calculada con los datos de la variable elegida.
+## Some findings
 
-## Estructura del proyecto
+- **1 in 31 companies went bankrupt:** 220 out of 6,819, 3.2%.
+- **The strongest single signal is *Net Income to Total Assets*:** correlation of −0.32 with bankruptcy. The higher the profitability, the fewer bankruptcies.
+- **Many ratios measure almost the same thing:** 28 pairs have an absolute correlation of 0.9 or more.
 
+> **Note:** The dashboard shows the exploratory analysis; it does not include the predictive model, which lives in [bankruptcy-prediction-ml](https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml).
+
+## Run it
+
+Tested with Python 3.11. The data is already in `data/data.csv`.
+
+```bash
+git clone https://github.com/Nataly-Cardenas/bankruptcy-dashboard-dash.git
+cd bankruptcy-dashboard-dash
+pip install -r requirements.txt
+python app.py
 ```
-dash_bancarrota/
-├── app.py              # aplicación Dash (datos, gráficas, callbacks)
-├── assets/
-│   └── style.css       # tema claro/oscuro y estilos del menú
-├── data/
-│   └── data.csv        # dataset (no incluido, ver más abajo)
-├── requirements.txt
-└── README.md
+
+Open <http://127.0.0.1:8050> in your browser. To deploy it, the start command is `gunicorn app:server`.
+
+## Structure
+
+| File | Content |
+|---|---|
+| `app.py` | Data, charts and navigation |
+| `assets/` | Styles, cover and photos |
+| `data/data.csv` | Dataset |
+| `docs/` | Screenshots for this README |
+
+## The full project
+
+| Stage | Repository |
+|---|---|
+| EDA in Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
+| EDA in R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
+| Modeling | [bankruptcy-prediction-ml](https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml) |
+| **Dashboard** | this repository |
+
+## Authors
+
+- **Laura Rivera** · [GitHub](https://github.com/lauraformore)
+- **Natalý Cárdenas** · [GitHub](https://github.com/Nataly-Cardenas)
+
+Department of Mathematics, Physics and Data Science, Universidad del Norte. Course: Data Visualization. Originally published at [lauraformore/DASH_VIZ](https://github.com/lauraformore/DASH_VIZ).
+
+</details>
+
+<details open>
+<summary><b>🇪🇸 Español</b></summary>
+<br>
+
+<p align="center">
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/bankruptcy-dashboard-dash.svg" width="100%" alt="Dashboard de bancarrota empresarial"/></a>
+</p>
+
+<p align="center">
+  <a href="https://dashboardvisualitation.vercel.app"><img src="https://img.shields.io/badge/Abrir%20dashboard-0601AB?style=for-the-badge" alt="Abrir dashboard"/></a>
+  <img src="https://img.shields.io/badge/Plotly%20Dash-2044FA?style=for-the-badge" alt="Plotly Dash"/>
+  <a href="https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction"><img src="https://img.shields.io/badge/Datos%20UCI-776EFE?style=for-the-badge" alt="Datos UCI"/></a>
+</p>
+
+Dashboard interactivo para explorar **qué distingue a las empresas que quiebran** a partir de sus estados financieros: 6.819 empresas de la Bolsa de Taiwán (1999–2009) y 95 ratios. Cada sección responde una pregunta y cada gráfica trae su interpretación, calculada con los datos que elijas.
+
+<p align="center">
+  <img src="docs/portada.png" width="100%" alt="Portada del dashboard"/>
+</p>
+<p align="center">
+  <img src="docs/bivariado.png" width="49%" alt="Sección Bivariado"/>
+  <img src="docs/insights.png" width="49%" alt="Sección Insights"/>
+</p>
+
+## Recorrido
+
+| Sección | Qué responde |
+|---|---|
+| **Marco teórico, Objetivos y Metodología** | De qué trata el proyecto y cómo se hizo |
+| **Overview** | ¿Qué empresas estoy viendo? |
+| **Univariado** | ¿Cómo se distribuye esta variable? |
+| **Bivariado** | ¿Qué cambia entre bancarrota y no bancarrota? |
+| **Multivariado** | ¿Cómo se relacionan las variables? Correlaciones, perfiles en radar y PCA |
+| **Insights** | ¿Qué descubrimos? |
+| **Data Explorer** | Tabla con filtros, orden y descarga en CSV |
+| **Creadoras** | Quiénes lo hicimos |
+
+Tiene modo noche y modo claro, y recuerda el que elijas.
+
+## Algunos hallazgos
+
+- **Quebró 1 de cada 31 empresas:** 220 de 6.819, el 3,2 %.
+- **La señal individual más fuerte es *Net Income to Total Assets*:** correlación de −0,32 con la quiebra. A más rentabilidad, menos quiebras.
+- **Muchos ratios miden casi lo mismo:** 28 pares tienen una correlación de 0,9 o más en valor absoluto.
+
+> **Nota:** El dashboard muestra el análisis exploratorio; no incluye el modelo predictivo, que está en [bankruptcy-prediction-ml](https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml).
+
+## Ejecutarlo
+
+Se probó con Python 3.11. Los datos ya vienen en `data/data.csv`.
+
+```bash
+git clone https://github.com/Nataly-Cardenas/bankruptcy-dashboard-dash.git
+cd bankruptcy-dashboard-dash
+pip install -r requirements.txt
+python app.py
 ```
 
-## Instalación y ejecución local
+Abre <http://127.0.0.1:8050> en el navegador. Para desplegarlo, el comando de inicio es `gunicorn app:server`.
 
-1. **Clona el repositorio**
+## Estructura
 
-   ```bash
-   git clone https://github.com/lauraformore/BancarrotaEmpresarial_VIZ.git
-   cd BancarrotaEmpresarial_VIZ
-   ```
+| Archivo | Contenido |
+|---|---|
+| `app.py` | Datos, gráficas y navegación |
+| `assets/` | Estilos, portada y fotos |
+| `data/data.csv` | Dataset |
+| `docs/` | Capturas de este README |
 
-2. **Crea un entorno** (se probó con Python 3.11)
+## El proyecto completo
 
-   ```bash
-   conda create -n eda_dashboard python=3.11 -y
-   conda activate eda_dashboard
-   ```
+| Etapa | Repositorio |
+|---|---|
+| EDA en Python | [bankruptcy-eda-python](https://github.com/Nataly-Cardenas/bankruptcy-eda-python) |
+| EDA en R | [bankruptcy-eda-r](https://github.com/Nataly-Cardenas/bankruptcy-eda-r) |
+| Modelado | [bankruptcy-prediction-ml](https://github.com/Nataly-Cardenas/bankruptcy-prediction-ml) |
+| **Dashboard** | este repositorio |
 
-3. **Instala las dependencias**
+## Autoras
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+- **Laura Rivera** · [GitHub](https://github.com/lauraformore)
+- **Natalý Cárdenas** · [GitHub](https://github.com/Nataly-Cardenas)
 
-4. **Agrega los datos.** Descarga `data.csv` desde [Kaggle](https://www.kaggle.com/datasets/fedesoriano/company-bankruptcy-prediction) o [UCI](https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction) y guárdalo en `data/data.csv`. La columna objetivo debe llamarse `Bankrupt?` (si usas otro nombre, cambia `TARGET` al inicio de `app.py`). Sin este archivo, la app corre con datos de demostración.
+Departamento de Matemáticas, Física y Ciencia de Datos, Universidad del Norte. Asignatura: Visualización de Datos. Publicado originalmente en [lauraformore/DASH_VIZ](https://github.com/lauraformore/DASH_VIZ).
 
-5. **Ejecuta**
-
-   ```bash
-   python app.py
-   ```
-
-   Abre <http://127.0.0.1:8050> en el navegador.
-
-### Dependencias
-
-`dash>=2.18,<3`, `plotly`, `pandas`, `numpy` y `gunicorn` (solo para despliegue).
-
-> **Nota (Windows):** si Windows bloquea algún archivo de pandas (error *"Una directiva de Control de aplicaciones bloqueó este archivo"*), instala versiones anteriores: `pip install "pandas==2.2.3" "numpy<2"`.
-
-## Despliegue en Render
-
-1. Sube el repositorio a GitHub (incluye `data/data.csv` si el repo es privado, o cárgalo de otra forma).
-2. En Render crea un **Web Service** conectado al repositorio.
-3. Configura:
-   - **Build command:** `pip install -r requirements.txt`
-   - **Start command:** `gunicorn app:server`
-4. En el plan gratuito la app se "duerme" tras un rato sin visitas, así que la primera carga puede tardar.
-
-Antes de publicar, cambia `app.run(debug=True)` a `app.run(debug=False)` para ocultar el menú de depuración de Dash.
-
-## Metodología (resumen del EDA)
-
-- Separación **train/test** estratificada antes del análisis, para evitar *data leakage*.
-- Revisión de calidad: nulos, duplicados y variables constantes.
-- Desbalance de clases: la bancarrota es una clase minoritaria, por lo que se recomienda evaluar con *recall*, F1 o AUC-PR.
-- Tamaño de efecto con **r biserial de rangos** y correlaciones de Spearman/Pearson para distinguir variables relevantes.
-- Identificación de **multicolinealidad** entre ratios casi equivalentes.
-
-## Enlaces
-
-- Dataset: [UCI — Taiwanese Bankruptcy Prediction](https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction) · [Kaggle — Company Bankruptcy Prediction](https://www.kaggle.com/datasets/fedesoriano/company-bankruptcy-prediction)
-- Repositorio: [github.com/lauraformore/BancarrotaEmpresarial_VIZ](https://github.com/lauraformore/BancarrotaEmpresarial_VIZ)
+</details>
